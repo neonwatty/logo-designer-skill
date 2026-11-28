@@ -408,7 +408,7 @@ combination mark belongs.
 
 5. Report the results: list all exported files with their sizes
 6. If the export script fails (no conversion tool found), tell the user:
-   > "No SVG-to-PNG converter found. Install one of: `npm install -g @aspect-build/resvg`, or install Inkscape, or install librsvg. Then run export again."
+   > "No SVG-to-PNG converter found. Install the resvg CLI, Inkscape, or librsvg. Then run export again."
 
 ### Export script location
 

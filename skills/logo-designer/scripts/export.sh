@@ -32,8 +32,6 @@ fi
 TOOL=""
 if command -v resvg &>/dev/null; then
   TOOL="resvg"
-elif npx --yes @aspect-build/resvg --help &>/dev/null 2>&1; then
-  TOOL="npx-resvg"
 elif command -v node &>/dev/null && node -e "require('sharp')" &>/dev/null 2>&1; then
   TOOL="sharp"
 elif command -v inkscape &>/dev/null; then
@@ -44,7 +42,7 @@ else
   echo "ERROR: No SVG-to-PNG converter found."
   echo ""
   echo "Install one of the following:"
-  echo "  npm install -g @aspect-build/resvg     (recommended)"
+  echo "  brew install resvg"
   echo "  brew install inkscape"
   echo "  brew install librsvg"
   exit 1
@@ -62,9 +60,6 @@ render_svg() {
   case "$TOOL" in
     resvg)
       resvg "$source" "$output" --width "$size"
-      ;;
-    npx-resvg)
-      npx --yes @aspect-build/resvg "$source" "$output" --width "$size"
       ;;
     sharp)
       node - "$source" "$output" "$size" <<'NODE'
